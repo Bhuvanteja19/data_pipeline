@@ -1,0 +1,6 @@
+Student_ID,Name,TotalClasses,Present,Absent,AttendancePercentage
+101,Ravi,100,90,10,90.0
+102,Sita,100,95,5,95.0
+103,Arjun,100,80,20,80.0
+104,Priya,100,92,8,92.0
+105,Kiran,100,70,30,70.0

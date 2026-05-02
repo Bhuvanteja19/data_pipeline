@@ -1,0 +1,7 @@
+flask
+pandas
+pymongo
+openpyxl
+python-dotenv
+numpy
+gunicorn

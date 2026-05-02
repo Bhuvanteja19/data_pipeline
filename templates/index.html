@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Data Automation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="particles">
+        <div class="particle" style="left: 10%; width: 5px; height: 5px; animation-duration: 8s;"></div>
+        <div class="particle" style="left: 30%; width: 3px; height: 3px; animation-duration: 12s;"></div>
+        <div class="particle" style="left: 50%; width: 7px; height: 7px; animation-duration: 10s;"></div>
+        <div class="particle" style="left: 70%; width: 4px; height: 4px; animation-duration: 15s;"></div>
+        <div class="particle" style="left: 90%; width: 6px; height: 6px; animation-duration: 9s;"></div>
+    </div>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo-area">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Academic Data Automation</span>
+                </div>
+                <button id="themeToggle" class="theme-toggle" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <h1>Academic Data Automation</h1>
+            <p>Academic Data Automation</p>
+        </header>
+
+        <main>
+            <div class="pipeline-connector">
+                <div class="pipeline-pulse"></div>
+            </div>
+            <div class="glass-card upload-section">
+                <h2><i class="fas fa-microchip"></i> Smart Data Analyzer</h2>
+                <p class="section-subtitle">Upload one or more datasets (CSV/Excel). Our AI will detect and analyze them automatically.</p>
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="drop-zone" id="dropZone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & Drop files here or <span>Browse</span></p>
+                        <input type="file" id="fileInput" name="files" multiple hidden>
+                    </div>
+                    <div id="fileList" class="file-list"></div>
+                    <button type="submit" class="btn-primary" id="processBtn">
+                        <span class="btn-text">Analyze & Generate Insights</span>
+                        <div class="loader" style="display: none;"></div>
+                    </button>
+                </form>
+            </div>
+
+            <div id="visualSection" class="dashboard-grid" style="display: none;">
+                <div class="glass-card chart-container">
+                    <h3><i class="fas fa-chart-bar"></i> Performance Overview</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+                <div class="glass-card chart-container">
+                    <h3><i class="fas fa-chart-pie"></i> Distribution</h3>
+                    <canvas id="pieChart"></canvas>
+                </div>
+                <div class="glass-card chart-container full-width">
+                    <h3><i class="fas fa-chart-line"></i> Trends & Insights</h3>
+                    <canvas id="lineChart"></canvas>
+                </div>
+                <div id="insightsPanel" class="glass-card full-width insights-panel" style="display: none;">
+                    <h3><i class="fas fa-lightbulb"></i> Key Insights</h3>
+                    <ul id="insightsList"></ul>
+                </div>
+            </div>
+
+            <div id="achievementsSection" class="achievements-container" style="display: none;">
+                <!-- Cards will be injected here -->
+            </div>
+
+            <div id="resultSection" class="glass-card result-section" style="display: none;">
+                <div class="result-header">
+                    <h2><i class="fas fa-check-circle"></i> Processing Complete</h2>
+                    <a id="downloadBtn" href="#" class="btn-secondary">
+                        <i class="fas fa-download"></i> Download Excel
+                    </a>
+                </div>
+                <div class="table-container">
+                    <table id="previewTable">
+                        <thead>
+                            <tr id="tableHead">
+                                <!-- Headers will be injected here -->
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Data will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="historySection" class="glass-card result-section" style="margin-top: 4rem;">
+                <div class="result-header">
+                    <h2><i class="fas fa-database"></i> Centralized MongoDB Records</h2>
+                    <button id="loadHistoryBtn" class="btn-secondary">
+                        <i class="fas fa-sync"></i> Load History
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table id="historyTable">
+                        <thead>
+                            <tr id="historyHead"></tr>
+                        </thead>
+                        <tbody id="historyBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 EduFlow Automation System. Powered by Flask & MongoDB.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
